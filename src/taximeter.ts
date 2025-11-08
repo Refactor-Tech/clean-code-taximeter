@@ -1,11 +1,12 @@
 import { isSunday } from "date-fns";
+import { TimeRange } from "./value-objects/time-range";
+import { FareRate } from "./value-objects/fare-rate";
 
 export class Taximeter {
-  OVERNIGHT_START = 22;
-  OVERNIGHT_END = 6;
-  OVERNIGHT_FARE = 3.9;
-  SUNDAY_FARE = 3;
-  REGULAR_FARE = 2.1;
+  private overnightRate: FareRate = new FareRate(3.9);
+  private sundayRate: FareRate = new FareRate(3);
+  private regularRate: FareRate = new FareRate(2.1);
+  private overnightPeriod: TimeRange = new TimeRange(22, 6);
 
   constructor(readonly date: Date, readonly distance: number) {
     if (!(date instanceof Date)) {
@@ -14,13 +15,12 @@ export class Taximeter {
   }
 
   isOvernight() {
-    const hour = this.date.getHours();
-    return hour >= this.OVERNIGHT_START || hour < this.OVERNIGHT_END;
+    return this.overnightPeriod.contains(this.date);
   }
 
   calcTrip() {
-    if (this.isOvernight()) return this.distance * this.OVERNIGHT_FARE;
-    if (isSunday(this.date)) return this.distance * this.SUNDAY_FARE;
-    return this.distance * this.REGULAR_FARE;
+    if (this.isOvernight()) return this.overnightRate.calculate(this.distance);
+    if (isSunday(this.date)) return this.sundayRate.calculate(this.distance);
+    return this.regularRate.calculate(this.distance);
   }
 }
