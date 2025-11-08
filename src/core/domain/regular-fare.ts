@@ -1,4 +1,4 @@
-import { FareStrategy } from "./fare.interface";
+import { FareStrategy } from "./fare-strategy";
 import { FareRate } from "./value-objects/fare-rate";
 
 export class RegularFare implements FareStrategy {

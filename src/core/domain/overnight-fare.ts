@@ -1,4 +1,4 @@
-import { FareStrategy } from "./fare.interface";
+import { FareStrategy } from "./fare-strategy";
 import { FareRate } from "./value-objects/fare-rate";
 import { TimeRange } from "./value-objects/time-range";
 

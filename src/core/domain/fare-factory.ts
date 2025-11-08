@@ -1,4 +1,4 @@
-import { FareStrategy } from "./fare.interface";
+import { FareStrategy } from "./fare-strategy";
 import { OvernightFare } from "./overnight-fare";
 import { RegularFare } from "./regular-fare";
 import { SundayFare } from "./sunday-fare";
