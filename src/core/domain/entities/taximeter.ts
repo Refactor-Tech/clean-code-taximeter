@@ -5,6 +5,9 @@ export class Taximeter {
   private readonly distance: Distance;
 
   constructor(readonly date: Date, distance: number) {
+    if (!(date instanceof Date) || isNaN(date.getTime())) {
+      throw new Error("Invalid date");
+    }
     this.distance = new Distance(distance);
   }
 
