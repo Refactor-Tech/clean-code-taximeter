@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OvernightFare } from "@/core/domain/policies/overnight-fare";
+import { Distance } from "@/core/domain/value-objects/distance";
 
 describe("OvernightFare Strategy", () => {
   const strategy = new OvernightFare();
@@ -43,17 +44,17 @@ describe("OvernightFare Strategy", () => {
 
   describe("calculate()", () => {
     it("should calculate fare at 3.9 per unit", () => {
-      const result = strategy.calculate(10);
+      const result = strategy.calculate(new Distance(10));
       expect(result).toBe(39);
     });
 
     it("should calculate fare for 1000 units", () => {
-      const result = strategy.calculate(1000);
+      const result = strategy.calculate(new Distance(1000));
       expect(result).toBe(3900);
     });
 
     it("should handle decimal distances", () => {
-      const result = strategy.calculate(10.5);
+      const result = strategy.calculate(new Distance(10.5));
       expect(result).toBeCloseTo(40.95, 2);
     });
   });

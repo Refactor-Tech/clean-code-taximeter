@@ -1,5 +1,5 @@
 export class FareRate {
-  constructor(private rate: number) {
+  constructor(private readonly rate: number) {
     if (!Number.isFinite(rate)) {
       throw new Error("Fare rate must be a valid number");
     }

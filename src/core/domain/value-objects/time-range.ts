@@ -1,5 +1,8 @@
 export class TimeRange {
-  constructor(private startHour: number, private endHour: number) {
+  constructor(
+    private readonly startHour: number,
+    private readonly endHour: number
+  ) {
     if (startHour < 0 || startHour > 23) {
       throw new Error("Start hour must be between 0 and 23");
     }

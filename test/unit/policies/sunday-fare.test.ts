@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SundayFare } from "@/core/domain/policies/sunday-fare";
+import { Distance } from "@/core/domain/value-objects/distance";
 
 describe("SundayFare Strategy", () => {
   const strategy = new SundayFare();
@@ -43,17 +44,17 @@ describe("SundayFare Strategy", () => {
 
   describe("calculate()", () => {
     it("should calculate fare at 3.0 per unit", () => {
-      const result = strategy.calculate(10);
+      const result = strategy.calculate(new Distance(10));
       expect(result).toBe(30);
     });
 
     it("should calculate fare for 1000 units", () => {
-      const result = strategy.calculate(1000);
+      const result = strategy.calculate(new Distance(1000));
       expect(result).toBe(3000);
     });
 
     it("should handle decimal distances", () => {
-      const result = strategy.calculate(10.5);
+      const result = strategy.calculate(new Distance(10.5));
       expect(result).toBe(31.5);
     });
   });

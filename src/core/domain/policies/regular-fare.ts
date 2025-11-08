@@ -1,11 +1,12 @@
+import { Distance } from "@/core/domain/value-objects/distance";
 import { FareStrategy } from "./fare-strategy";
 import { FareRate } from "@/core/domain/value-objects/fare-rate";
 
 export class RegularFare implements FareStrategy {
-  private rate = new FareRate(2.1);
+  private readonly rate = new FareRate(2.1);
 
-  calculate(distance: number): number {
-    return this.rate.calculate(distance);
+  calculate(distance: Distance): number {
+    return this.rate.calculate(distance.value);
   }
 
   applies(date: Date): boolean {
