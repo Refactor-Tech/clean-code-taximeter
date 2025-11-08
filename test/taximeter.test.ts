@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Taximeter } from "@/core/domain/taximeter";
+import { Taximeter } from "@/core/domain/entities/taximeter";
 
 describe("Taximeter Module", () => {
   it("should calculate normal fare", () => {

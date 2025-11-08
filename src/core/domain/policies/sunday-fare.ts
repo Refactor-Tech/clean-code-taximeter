@@ -1,6 +1,6 @@
 import { isSunday } from "date-fns/isSunday";
 import { FareStrategy } from "./fare-strategy";
-import { FareRate } from "./value-objects/fare-rate";
+import { FareRate } from "@/core/domain/value-objects/fare-rate";
 
 export class SundayFare implements FareStrategy {
   private rate = new FareRate(3);

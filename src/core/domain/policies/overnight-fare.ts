@@ -1,6 +1,6 @@
+import { FareRate } from "@/core/domain/value-objects/fare-rate";
+import { TimeRange } from "@/core/domain/value-objects/time-range";
 import { FareStrategy } from "./fare-strategy";
-import { FareRate } from "./value-objects/fare-rate";
-import { TimeRange } from "./value-objects/time-range";
 
 export class OvernightFare implements FareStrategy {
   private rate = new FareRate(3.9);

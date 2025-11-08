@@ -1,5 +1,5 @@
 import { FareStrategy } from "./fare-strategy";
-import { FareRate } from "./value-objects/fare-rate";
+import { FareRate } from "@/core/domain/value-objects/fare-rate";
 
 export class RegularFare implements FareStrategy {
   private rate = new FareRate(2.1);
