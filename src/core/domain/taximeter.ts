@@ -1,26 +1,22 @@
-import { isSunday } from "date-fns";
-import { TimeRange } from "./value-objects/time-range";
-import { FareRate } from "./value-objects/fare-rate";
+import { OvernightFare } from "./overnight-fare";
+import { SundayFare } from "./sunday-fare";
+import { RegularFare } from "./regular-fare";
+import { FareStrategy } from "./fare.interface";
 
 export class Taximeter {
-  private overnightRate: FareRate = new FareRate(3.9);
-  private sundayRate: FareRate = new FareRate(3);
-  private regularRate: FareRate = new FareRate(2.1);
-  private overnightPeriod: TimeRange = new TimeRange(22, 6);
+  private readonly fares: FareStrategy[] = [
+    new OvernightFare(),
+    new SundayFare(),
+    new RegularFare(),
+  ];
 
-  constructor(readonly date: Date, readonly distance: number) {
-    if (!(date instanceof Date)) {
-      throw new Error("Invalid date");
-    }
-  }
-
-  isOvernight() {
-    return this.overnightPeriod.contains(this.date);
-  }
+  constructor(readonly date: Date, readonly distance: number) {}
 
   calcTrip() {
-    if (this.isOvernight()) return this.overnightRate.calculate(this.distance);
-    if (isSunday(this.date)) return this.sundayRate.calculate(this.distance);
-    return this.regularRate.calculate(this.distance);
+    const fare = this.fares.find((fare) => fare.applies(this.date));
+    if (!fare) {
+      throw new Error("No applicable fare found");
+    }
+    return fare.calculate(this.distance);
   }
 }

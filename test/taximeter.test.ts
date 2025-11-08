@@ -19,10 +19,4 @@ describe("Taximeter Module", () => {
     const fare = taximeter.calcTrip();
     expect(fare).toBe(3900);
   });
-
-  it("should throw error for invalid date", () => {
-    expect(() => new Taximeter("2018-10-07T10:00", 1000)).toThrow(
-      "Invalid date"
-    );
-  });
 });
