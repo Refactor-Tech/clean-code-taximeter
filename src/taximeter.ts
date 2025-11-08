@@ -1,20 +1,26 @@
-export const calcTrip = function (hour, dist) {
-  if (hour instanceof Date) {
-    // overnight
-    if (hour.getHours() > 22 || hour.getHours() < 6) {
-      //   return dist * 3;
-      return dist * 3.9;
-    } else {
-      // is sunday
-      if (hour.getDay() === 0) {
-        // return dist * 2.2.5
-        return dist * 3;
-      } else {
-        // return dist * 2
-        return dist * 2.1;
-      }
+import { isSunday } from "date-fns";
+
+export class Taximeter {
+  OVERNIGHT_START = 22;
+  OVERNIGHT_END = 6;
+  OVERNIGHT_FARE = 3.9;
+  SUNDAY_FARE = 3;
+  REGULAR_FARE = 2.1;
+
+  constructor(readonly date: Date, readonly distance: number) {
+    if (!(date instanceof Date)) {
+      throw new Error("Invalid date");
     }
-  } else {
-    return -1;
   }
-};
+
+  isOvernight() {
+    const hour = this.date.getHours();
+    return hour >= this.OVERNIGHT_START || hour < this.OVERNIGHT_END;
+  }
+
+  calcTrip() {
+    if (this.isOvernight()) return this.distance * this.OVERNIGHT_FARE;
+    if (isSunday(this.date)) return this.distance * this.SUNDAY_FARE;
+    return this.distance * this.REGULAR_FARE;
+  }
+}
