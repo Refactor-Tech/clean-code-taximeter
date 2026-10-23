@@ -7,37 +7,37 @@ describe("OvernightFare Strategy", () => {
 
   describe("applies()", () => {
     it("should apply at 22:00", () => {
-      const date = new Date("2018-10-10T22:00:00");
+      const date = new Date("2018-10-10T22:00:00-03:00");
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply at 23:00", () => {
-      const date = new Date("2018-10-10T23:00:00");
+      const date = new Date("2018-10-10T23:00:00-03:00");
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply at 00:00 (midnight)", () => {
-      const date = new Date("2018-10-10T00:00:00");
+      const date = new Date("2018-10-10T00:00:00-03:00");
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply at 05:59", () => {
-      const date = new Date("2018-10-10T05:59:00");
+      const date = new Date("2018-10-10T05:59:00-03:00");
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should NOT apply at 06:00", () => {
-      const date = new Date("2018-10-10T06:00:00");
+      const date = new Date("2018-10-10T06:00:00-03:00");
       expect(strategy.applies(date)).toBe(false);
     });
 
     it("should NOT apply at 21:59", () => {
-      const date = new Date("2018-10-10T21:59:00");
+      const date = new Date("2018-10-10T21:59:00-03:00");
       expect(strategy.applies(date)).toBe(false);
     });
 
     it("should NOT apply at 10:00", () => {
-      const date = new Date("2018-10-10T10:00:00");
+      const date = new Date("2018-10-10T10:00:00-03:00");
       expect(strategy.applies(date)).toBe(false);
     });
   });
