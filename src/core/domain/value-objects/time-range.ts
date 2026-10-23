@@ -12,7 +12,11 @@ export class TimeRange {
   }
 
   contains(date: Date): boolean {
-    const hour = date.getHours();
+    const hour = Number(new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Sao_Paulo",
+      hour: "numeric",
+      hourCycle: "h23",
+    }).format(date));
     if (this.startHour < this.endHour) {
       return hour >= this.startHour && hour < this.endHour;
     }

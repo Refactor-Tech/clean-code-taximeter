@@ -1,18 +1,19 @@
 import { FareFactory } from "../services/fare-factory";
 import { Distance } from "../value-objects/distance";
+import { TripInterval } from "../value-objects/trip-interval";
 
 export class Taximeter {
   constructor(
-    private readonly date: Date,
+    private readonly interval: TripInterval,
     private readonly distance: Distance
   ) {
-    if (!(date instanceof Date) || isNaN(date.getTime())) {
-      throw new Error("Invalid date");
+    if (!(interval instanceof TripInterval)) {
+      throw new Error("Invalid trip interval");
     }
   }
 
   calculateTrip() {
-    const fare = FareFactory.findStrategyForDate(this.date);
+    const fare = FareFactory.findStrategyForDate(this.interval.start);
     return fare.calculate(this.distance);
   }
 }

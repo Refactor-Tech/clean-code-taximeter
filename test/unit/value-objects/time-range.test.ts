@@ -37,37 +37,37 @@ describe("TimeRange Value Object", () => {
     const overnightRange = new TimeRange(22, 6);
 
     it("should return true at 22:00", () => {
-      const date = new Date("2018-10-10T22:00:00");
+      const date = new Date("2018-10-10T22:00:00-03:00");
       expect(overnightRange.contains(date)).toBe(true);
     });
 
     it("should return true at 23:59", () => {
-      const date = new Date("2018-10-10T23:59:00");
+      const date = new Date("2018-10-10T23:59:00-03:00");
       expect(overnightRange.contains(date)).toBe(true);
     });
 
     it("should return true at 00:00", () => {
-      const date = new Date("2018-10-10T00:00:00");
+      const date = new Date("2018-10-10T00:00:00-03:00");
       expect(overnightRange.contains(date)).toBe(true);
     });
 
     it("should return true at 05:59", () => {
-      const date = new Date("2018-10-10T05:59:00");
+      const date = new Date("2018-10-10T05:59:00-03:00");
       expect(overnightRange.contains(date)).toBe(true);
     });
 
     it("should return false at 06:00", () => {
-      const date = new Date("2018-10-10T06:00:00");
+      const date = new Date("2018-10-10T06:00:00-03:00");
       expect(overnightRange.contains(date)).toBe(false);
     });
 
     it("should return false at 21:59", () => {
-      const date = new Date("2018-10-10T21:59:00");
+      const date = new Date("2018-10-10T21:59:00-03:00");
       expect(overnightRange.contains(date)).toBe(false);
     });
 
     it("should return false at 10:00", () => {
-      const date = new Date("2018-10-10T10:00:00");
+      const date = new Date("2018-10-10T10:00:00-03:00");
       expect(overnightRange.contains(date)).toBe(false);
     });
   });
@@ -76,27 +76,27 @@ describe("TimeRange Value Object", () => {
     const regularRange = new TimeRange(6, 22);
 
     it("should return true at 06:00", () => {
-      const date = new Date("2018-10-10T06:00:00");
+      const date = new Date("2018-10-10T06:00:00-03:00");
       expect(regularRange.contains(date)).toBe(true);
     });
 
     it("should return true at 12:00", () => {
-      const date = new Date("2018-10-10T12:00:00");
+      const date = new Date("2018-10-10T12:00:00-03:00");
       expect(regularRange.contains(date)).toBe(true);
     });
 
     it("should return true at 21:59", () => {
-      const date = new Date("2018-10-10T21:59:00");
+      const date = new Date("2018-10-10T21:59:00-03:00");
       expect(regularRange.contains(date)).toBe(true);
     });
 
     it("should return false at 22:00", () => {
-      const date = new Date("2018-10-10T22:00:00");
+      const date = new Date("2018-10-10T22:00:00-03:00");
       expect(regularRange.contains(date)).toBe(false);
     });
 
     it("should return false at 05:59", () => {
-      const date = new Date("2018-10-10T05:59:00");
+      const date = new Date("2018-10-10T05:59:00-03:00");
       expect(regularRange.contains(date)).toBe(false);
     });
   });

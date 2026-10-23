@@ -7,37 +7,37 @@ describe("SundayFare Strategy", () => {
 
   describe("applies()", () => {
     it("should apply on Sunday morning", () => {
-      const date = new Date("2018-10-07T10:00:00"); // Sunday
+      const date = new Date("2018-10-07T10:00:00-03:00"); // Sunday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply on Sunday afternoon", () => {
-      const date = new Date("2018-10-07T15:00:00"); // Sunday
+      const date = new Date("2018-10-07T15:00:00-03:00"); // Sunday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply on Sunday at midnight", () => {
-      const date = new Date("2018-10-07T00:00:00"); // Sunday
+      const date = new Date("2018-10-07T00:00:00-03:00"); // Sunday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply on Sunday at 23:59", () => {
-      const date = new Date("2018-10-07T23:59:00"); // Sunday
+      const date = new Date("2018-10-07T23:59:00-03:00"); // Sunday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should NOT apply on Monday", () => {
-      const date = new Date("2018-10-08T10:00:00"); // Monday
+      const date = new Date("2018-10-08T10:00:00-03:00"); // Monday
       expect(strategy.applies(date)).toBe(false);
     });
 
     it("should NOT apply on Wednesday", () => {
-      const date = new Date("2018-10-10T10:00:00"); // Wednesday
+      const date = new Date("2018-10-10T10:00:00-03:00"); // Wednesday
       expect(strategy.applies(date)).toBe(false);
     });
 
     it("should NOT apply on Saturday", () => {
-      const date = new Date("2018-10-06T10:00:00"); // Saturday
+      const date = new Date("2018-10-06T10:00:00-03:00"); // Saturday
       expect(strategy.applies(date)).toBe(false);
     });
   });

@@ -1,4 +1,3 @@
-import { isSunday } from "date-fns/isSunday";
 import { FareStrategy } from "./fare-strategy";
 import { FareRate } from "@/core/domain/value-objects/fare-rate";
 import { Distance } from "@/core/domain/value-objects/distance";
@@ -11,6 +10,9 @@ export class SundayFare implements FareStrategy {
   }
 
   applies(date: Date): boolean {
-    return isSunday(date);
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Sao_Paulo",
+      weekday: "long",
+    }).format(date) === "Sunday";
   }
 }

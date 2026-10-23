@@ -7,32 +7,32 @@ describe("RegularFare Strategy", () => {
 
   describe("applies()", () => {
     it("should always apply (fallback strategy)", () => {
-      const date = new Date("2018-10-10T10:00:00"); // Wednesday morning
+      const date = new Date("2018-10-10T10:00:00-03:00"); // Wednesday morning
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply on weekday morning", () => {
-      const date = new Date("2018-10-09T08:00:00"); // Tuesday
+      const date = new Date("2018-10-09T08:00:00-03:00"); // Tuesday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply on weekday afternoon", () => {
-      const date = new Date("2018-10-11T15:00:00"); // Thursday
+      const date = new Date("2018-10-11T15:00:00-03:00"); // Thursday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply on Saturday", () => {
-      const date = new Date("2018-10-06T10:00:00"); // Saturday
+      const date = new Date("2018-10-06T10:00:00-03:00"); // Saturday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply even on Sunday (but will be overridden)", () => {
-      const date = new Date("2018-10-07T10:00:00"); // Sunday
+      const date = new Date("2018-10-07T10:00:00-03:00"); // Sunday
       expect(strategy.applies(date)).toBe(true);
     });
 
     it("should apply even at night (but will be overridden)", () => {
-      const date = new Date("2018-10-10T23:00:00");
+      const date = new Date("2018-10-10T23:00:00-03:00");
       expect(strategy.applies(date)).toBe(true);
     });
   });
