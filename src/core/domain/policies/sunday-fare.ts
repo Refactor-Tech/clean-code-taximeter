@@ -1,4 +1,4 @@
-import { FareStrategy } from "./fare-strategy";
+import { FareStrategy } from "@/core/domain/policies/fare-strategy";
 import { FareRate } from "@/core/domain/value-objects/fare-rate";
 import { Distance } from "@/core/domain/value-objects/distance";
 
