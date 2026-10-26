@@ -1,6 +1,6 @@
-import { FareFactory } from "../services/fare-factory";
 import { Distance } from "../value-objects/distance";
 import { TripInterval } from "../value-objects/trip-interval";
+import { TripPricing } from "../services/trip-pricing";
 
 export class Taximeter {
   constructor(
@@ -13,7 +13,6 @@ export class Taximeter {
   }
 
   calculateTrip() {
-    const fare = FareFactory.findStrategyForDate(this.interval.start, this.distance);
-    return fare.calculate(this.distance);
+    return TripPricing.calculate(this.interval, this.distance);
   }
 }
