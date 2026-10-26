@@ -88,20 +88,20 @@ describe("Taximeter Integration Tests", () => {
     });
   });
 
-  describe("Priority: Overnight > Sunday", () => {
-    it("should use overnight fare on Sunday at 23:00 (not Sunday fare)", () => {
+  describe("Overlapping tariff conditions", () => {
+    it("should use only the highest-priced fare on Sunday at 23:00", () => {
       const taximeter = tripAt("2018-10-07T23:00:00", 1000);
       const fare = taximeter.calculateTrip();
-      expect(fare).toBe(3900); // Overnight has priority
+      expect(fare).toBe(3900);
     });
 
-    it("should use overnight fare on Sunday at 00:00", () => {
+    it("should use only the highest-priced fare on Sunday at 00:00", () => {
       const taximeter = tripAt("2018-10-07T00:00:00", 1000);
       const fare = taximeter.calculateTrip();
       expect(fare).toBe(3900);
     });
 
-    it("should use overnight fare on Sunday at 05:59", () => {
+    it("should use only the highest-priced fare on Sunday at 05:59", () => {
       const taximeter = tripAt("2018-10-07T05:59:00", 1000);
       const fare = taximeter.calculateTrip();
       expect(fare).toBe(3900);

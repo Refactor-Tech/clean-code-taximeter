@@ -13,7 +13,7 @@ export class Taximeter {
   }
 
   calculateTrip() {
-    const fare = FareFactory.findStrategyForDate(this.interval.start);
+    const fare = FareFactory.findStrategyForDate(this.interval.start, this.distance);
     return fare.calculate(this.distance);
   }
 }
