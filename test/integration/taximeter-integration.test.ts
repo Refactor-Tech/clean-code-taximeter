@@ -9,6 +9,20 @@ function tripAt(localStart: string, meters: number): Taximeter {
   return new Taximeter(new TripInterval(start, end), new Distance(meters));
 }
 
+function tripBetween(
+  localStart: string,
+  localEnd: string,
+  meters: number
+): Taximeter {
+  return new Taximeter(
+    new TripInterval(
+      new Date(`${localStart}-03:00`),
+      new Date(`${localEnd}-03:00`)
+    ),
+    new Distance(meters)
+  );
+}
+
 describe("Taximeter Integration Tests", () => {
   describe("Regular Fare Scenarios", () => {
     it("should calculate regular fare on Wednesday morning", () => {
@@ -145,6 +159,48 @@ describe("Taximeter Integration Tests", () => {
       const taximeter = tripAt("2018-10-10T10:00:00", 0.1);
       const fare = taximeter.calculateTrip();
       expect(fare).toBeCloseTo(0.21, 2);
+    });
+  });
+
+  describe("Tariff transitions", () => {
+    it("allocates distance proportionally when crossing 22:00", () => {
+      const fare = tripBetween(
+        "2018-10-10T21:00:00",
+        "2018-10-10T23:00:00",
+        1200
+      ).calculateTrip();
+
+      expect(fare).toBe(3600);
+    });
+
+    it("prices Saturday and Sunday segments in São Paulo time", () => {
+      const fare = tripBetween(
+        "2018-10-06T21:00:00",
+        "2018-10-07T07:00:00",
+        10000
+      ).calculateTrip();
+
+      expect(fare).toBe(36300);
+    });
+
+    it("prices a Saturday-to-Monday trip with each civil-day segment", () => {
+      const fare = tripBetween(
+        "2018-10-06T21:00:00",
+        "2018-10-08T07:00:00",
+        34000
+      ).calculateTrip();
+
+      expect(fare).toBe(114600);
+    });
+
+    it("rounds the summed segment price once with half-up behavior", () => {
+      const fare = tripBetween(
+        "2018-10-10T19:01:00",
+        "2018-10-11T01:01:00",
+        1
+      ).calculateTrip();
+
+      expect(fare).toBe(3.01);
     });
   });
 });
