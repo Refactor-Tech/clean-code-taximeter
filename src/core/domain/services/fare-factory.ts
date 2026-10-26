@@ -2,7 +2,7 @@ import { FareStrategy } from "@/core/domain/policies/fare-strategy";
 import { OvernightFare } from "@/core/domain/policies/overnight-fare";
 import { RegularFare } from "@/core/domain/policies/regular-fare";
 import { SundayFare } from "@/core/domain/policies/sunday-fare";
-import { Distance } from "../value-objects/distance";
+import { Distance } from "@/core/domain/value-objects/distance";
 
 export class FareFactory {
   static fareStrategies: FareStrategy[] = [

@@ -1,6 +1,6 @@
-import { Distance } from "../value-objects/distance";
-import { TripInterval } from "../value-objects/trip-interval";
-import { TripPricing } from "../services/trip-pricing";
+import { TripPricing } from "@/core/domain/services/trip-pricing";
+import { Distance } from "@/core/domain/value-objects/distance";
+import { TripInterval } from "@/core/domain/value-objects/trip-interval";
 
 export class Taximeter {
   constructor(

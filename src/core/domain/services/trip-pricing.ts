@@ -1,6 +1,6 @@
-import { FareFactory } from "./fare-factory";
-import { Distance } from "../value-objects/distance";
-import { TripInterval } from "../value-objects/trip-interval";
+import { FareFactory } from "@/core/domain/services/fare-factory";
+import { Distance } from "@/core/domain/value-objects/distance";
+import { TripInterval } from "@/core/domain/value-objects/trip-interval";
 
 type LocalDateParts = {
   year: number;
