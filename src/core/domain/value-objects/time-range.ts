@@ -1,3 +1,5 @@
+import { TemporalConditions } from "@/core/domain/services/temporal-conditions";
+
 export class TimeRange {
   constructor(
     private readonly startHour: number,
@@ -12,11 +14,7 @@ export class TimeRange {
   }
 
   contains(date: Date): boolean {
-    const hour = Number(new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Sao_Paulo",
-      hour: "numeric",
-      hourCycle: "h23",
-    }).format(date));
+    const hour = TemporalConditions.hourAt(date);
     if (this.startHour < this.endHour) {
       return hour >= this.startHour && hour < this.endHour;
     }
