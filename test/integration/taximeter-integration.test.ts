@@ -173,6 +173,18 @@ describe("Taximeter Integration Tests", () => {
       expect(fare).toBe(3600);
     });
 
+    it("allocates distance proportionally when crossing 06:00", () => {
+      expect(tripBetween("2018-10-10T05:00:00", "2018-10-10T07:00:00", 1200).calculateTrip()).toBe(3600);
+    });
+
+    it("uses historical São Paulo offsets across the end of daylight saving time", () => {
+      const taximeter = new Taximeter(
+        new TripInterval(new Date("2019-02-16T22:30:00-02:00"), new Date("2019-02-17T06:30:00-03:00")),
+        new Distance(9000)
+      );
+      expect(taximeter.calculateTrip()).toBe(34650);
+    });
+
     it("prices Saturday and Sunday segments in São Paulo time", () => {
       const fare = tripBetween(
         "2018-10-06T21:00:00",
